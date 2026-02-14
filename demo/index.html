@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRUM | CSS & Font Demo</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Merriweather', serif; }
+
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-inter p-10">
+
+<nav class="flex justify-between items-center mb-10">
+    <div class="text-2xl font-black tracking-tighter text-blue-600">KRUM<span class="text-slate-400">.</span></div>
+    <div class="space-x-4">
+        <button hx-get="/demo/lang/en" hx-target="body" hx-swap="innerHTML" class="text-xs font-bold hover:text-blue-600 transition">EN</button>
+        <button hx-get="/demo/lang/fr" hx-target="body" hx-swap="innerHTML" class="text-xs font-bold hover:text-blue-600 transition">FR</button>
+    </div>
+</nav>
+
+<h1 class="text-4xl font-black mb-8">CSS &amp; Font Demo</h1>
+
+<div class="grid md:grid-cols-2 gap-8">
+
+    <!-- Typography Section -->
+    <div class="bg-white p-6 rounded-xl shadow-sm">
+        <h2 class="text-2xl font-bold mb-4 border-b pb-2">Typography</h2>
+
+        <div class="space-y-4">
+            <div>
+                <p class="text-sm text-slate-400 uppercase tracking-wider mb-1">Sans-Serif (Inter)</p>
+                <p class="text-xl font-inter">The quick brown fox jumps over the lazy dog.</p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-400 uppercase tracking-wider mb-1">Serif (Merriweather)</p>
+                <p class="text-xl font-serif">The quick brown fox jumps over the lazy dog.</p>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-400 uppercase tracking-wider mb-1">Font Weights</p>
+                <div class="space-y-1">
+                    <p class="font-light">Light 300 - The quick brown fox jumps over the lazy dog.</p>
+                    <p class="font-normal">Normal 400 - The quick brown fox jumps over the lazy dog.</p>
+                    <p class="font-bold">Bold 700 - The quick brown fox jumps over the lazy dog.</p>
+                    <p class="font-black">Black 900 - The quick brown fox jumps over the lazy dog.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Colors & Buttons Section -->
+    <div class="bg-white p-6 rounded-xl shadow-sm">
+        <h2 class="text-2xl font-bold mb-4 border-b pb-2">Colors &amp; Buttons</h2>
+
+        <div class="space-y-6">
+            <div>
+                <p class="text-sm text-slate-400 uppercase tracking-wider mb-2">Brand Colors</p>
+                <div class="flex gap-2">
+                    <div class="w-12 h-12 rounded bg-blue-600 shadow-lg"></div>
+                    <div class="w-12 h-12 rounded bg-slate-900 shadow-lg"></div>
+                    <div class="w-12 h-12 rounded bg-green-500 shadow-lg"></div>
+                    <div class="w-12 h-12 rounded bg-red-500 shadow-lg"></div>
+                </div>
+            </div>
+
+            <div>
+                <p class="text-sm text-slate-400 uppercase tracking-wider mb-2">Buttons</p>
+                <div class="flex flex-wrap gap-2">
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-700 transition">Primary Action</button>
+                    <button class="bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-lg font-bold hover:bg-slate-50 transition">Secondary</button>
+                    <button class="bg-red-50 text-red-600 px-4 py-2 rounded-lg font-bold hover:bg-red-100 transition">Danger Zone</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="md:col-span-2 bg-slate-100 p-6 rounded-xl">
+        <h2 class="text-2xl font-bold mb-4">Card Styles</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="font-bold text-lg mb-2">Simple Card</h3>
+                <p class="text-slate-500 text-sm">Just a basic card with a shadow.</p>
+            </div>
+
+            <div class="glass-card border border-white/20 p-6 rounded-lg shadow-xl">
+                <h3 class="font-bold text-lg mb-2">Glassmorphism</h3>
+                <p class="text-slate-600 text-sm">Blurry background effect.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-6 rounded-lg shadow-lg">
+                <h3 class="font-bold text-lg mb-2">Gradient</h3>
+                <p class="text-blue-100 text-sm">White text on a colorful background.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

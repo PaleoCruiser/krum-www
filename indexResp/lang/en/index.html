@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRUM | Speed as a Service</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* 1. VARIABLE FONTS & FLUID TYPE */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        :root {
+            /* Fluid Scale: Min 16px -> Max 20px */
+            --base-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+            /* Hero Scale: Min 32px -> Max 80px */
+            --hero-size: clamp(2rem, 1rem + 5vw, 5rem);
+            --blue-600: #2563eb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: var(--base-size);
+            line-height: 1.6;
+            text-wrap: pretty; /* Prevents orphans globally */
+        }
+
+        /* 2. SOE HERO WITH CONTAINER QUERIES */
+        .hero-container {
+            container-type: inline-size;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: var(--hero-size);
+            font-variation-settings: 'wght' 850;
+            text-wrap: balance; /* Perfect headline wrapping */
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        /* 3. SUBGRID FOR FEATURE CARDS */
+        /* This ensures that icons, titles, and text all align across the horizontal axis */
+        .features-grid {
+            display: grid;
+            /* Intrinsic layout: No media queries needed for columns */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 1.5rem;
+        }
+
+        .feature-card {
+            display: grid;
+            /* Defines 3 internal rows that follow the parent's rhythm */
+            grid-template-rows: subgrid;
+            grid-row: span 3;
+            gap: 1rem;
+            padding: 2rem;
+            border-radius: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+        }
+
+        /* 4. LOGICAL PROPERTIES & MODERN GLASSMORPISM */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0,0,0,0.05);
+            /* Using logical padding */
+            padding-inline: 1rem;
+            padding-block: 0.5rem;
+        }
+
+        /* Container Query Example: Adjusting the CTA based on hero width */
+        @container (min-width: 700px) {
+            .hero-cta-group {
+                flex-direction: row;
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+<nav class="p-6 flex justify-between items-center max-w-6xl mx-auto">
+    <div class="text-2xl font-black tracking-tighter text-blue-600">
+        KRUM<span class="text-slate-400">.</span>
+    </div>
+    <div class="space-x-4">
+        <button hx-get="/lang/en" hx-target="body" class="text-xs font-bold hover:text-blue-600 transition">EN</button>
+        <button hx-get="/lang/fr" hx-target="body" class="text-xs font-bold hover:text-blue-600 transition">FR</button>
+    </div>
+</nav>
+
+<main class="hero-container">
+    <header class="text-center py-20 px-6">
+        <h1 class="hero-title mb-6">
+            Performance monitoring for the modern web.
+        </h1>
+        <p class="max-w-[60ch] mx-auto text-slate-600 mb-10">
+            Stop guessing why your site is slow. KRUM reveals the &#39;why&#39; behind your Core Web Vitals.
+        </p>
+
+        <div class="glass-card rounded-2xl shadow-2xl max-w-xl mx-auto">
+            <form hx-post="/preview" hx-target="#report-result" class="flex flex-col gap-2 hero-cta-group">
+                <input type="url" name="url" placeholder="https://your-site.com" required
+                       class="flex-1 px-4 py-4 rounded-xl border-none outline-none bg-transparent text-base">
+                <button type="submit" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-all active:scale-95">
+                    Analyze
+                </button>
+            </form>
+        </div>
+
+        <div id="report-result" class="mt-8"></div>
+    </header>
+</main>
+
+<section class="max-w-7xl mx-auto features-grid">
+
+    <div class="feature-card">
+        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">⚡</div>
+        <h3 class="font-bold text-xl">Instant Insight</h3>
+        <p class="text-slate-500 text-sm">Lightweight script tag that loads in &lt;10ms. No bloat, just actionable information.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">🌍</div>
+        <h3 class="font-bold text-xl">Global RUM</h3>
+        <p class="text-slate-500 text-sm">Track users across 45+ regions to see exactly where bottlenecks happen.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">🛡️</div>
+        <h3 class="font-bold text-xl">Privacy First</h3>
+        <p class="text-slate-500 text-sm">Fully GDPR compliant. We track metrics, not people.</p>
+    </div>
+
+</section>
+
+</body>
+</html>
